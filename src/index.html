@@ -1,0 +1,1114 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="./output.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bayon&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="fixed w-full bg-white py-4 hederDropShadow z-50">
+    <div class="container flex items-center justify-between">
+      <div>
+        <a href="#"><img class="w-[85px] md:w-[108px]" src="./img/logo.png" alt=""></a>
+      </div>
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex gap-8 lg:gap-16 text-base text-[#595959]">
+        <a href="#" class="pb-2 border-b-2 border-[#808080] transition-all duration-200">Home</a>
+        <a href="#" class="pb-2 border-b-2 border-transparent hover:border-[#808080] transition-all duration-200">Doctors</a>
+        <a href="#" class="pb-2 border-b-2 border-transparent hover:border-[#808080] transition-all duration-200">About</a>
+        <a href="#" class="pb-2 border-b-2 border-transparent hover:border-[#808080] transition-all duration-200">Contact</a>
+        <a href="#" class="pb-2 border-b-2 border-transparent hover:border-[#808080] transition-all duration-200">Blog</a>
+      </nav>
+
+      <!-- Signup Button (Desktop Only) -->
+      <button class="hidden lg:block bg-[#3F54F3] text-base leading-none font-medium text-white px-10 py-3 rounded-full cursor-pointer">Signup</button>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobileMenuBtn" class="lg:hidden text-3xl text-gray-700">☰</button>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="overlay" class="hidden fixed inset-0 bg-black/40 z-40"></div>
+    <div id="mobileMenu" class="fixed top-0 left-0 h-full w-64 bg-white z-50 transform -translate-x-full transition-transform duration-300 flex flex-col p-6 space-y-6 font-medium text-gray-700 text-lg">
+      <button id="closeMenu" class="self-end text-3xl">✕</button>
+      <a href="#" class="hover:text-[#808080] transition">Home</a>
+      <a href="#" class="hover:text-[#808080] transition">Doctors</a>
+      <a href="#" class="hover:text-[#808080] transition">About</a>
+      <a href="#" class="hover:text-[#808080] transition">Contact</a>
+      <a href="#" class="hover:text-[#808080] transition">Blog</a>
+      <button class="bg-[#3F54F3] text-white px-6 py-3 rounded-full transition">Signup</button>
+    </div>
+  </header>
+
+  <!-- Hero div -->
+  <div class="pt-[60px] lg:pt-[70px]">
+    <div class="relative w-full bg-top md:bg-center bg-cover flex items-end-safe justify-center text-white py-12 lg:py-20 md:h-[75vh]" style="background-image: url('./img/heroBG.png');">
+      <div class="absolute inset-0"></div>
+      <div class="relative max-w-[836px] px-5 lg:px-0 text-center space-y-4 md:space-y-6 lg:space-y-9">
+        <h1 class="text-[27px] md:text-5xl lg:text-[68px] leading-tight bayon-regular text_drop_shadow">FIND THE RIGHT DOCTOR NEAR YOU</h1>
+        <p class="text-base lg:text-xl text-[#FFFFFFCC] pb-2 md:pb-4 lg:pb-12 text_drop_shadow2 lg:px-10">DoctoLink helps you find trusted doctors near you in just a few clicks. Search by specialty, location, or hospital and book appointments hassle-free.</p>
+
+        <!-- Search Box -->
+        <div class="flex flex-col md:flex-row items-stretch md:items-center w-full bg-white rounded-xl md:rounded-full shadow-md px-4 py-3 gap-3">
+          <!-- Location -->
+          <div class="flex relative md:w-[25%] items-center space-x-2 border-b md:border-b-0 md:border-r border-[#C7C7C7] md:pr-4 pb-2 md:pb-0"> 
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M4.23914 10.3913C4.25354 6.15071 7.7029 2.72471 11.9435 2.73912C16.1841 2.75353 19.6101 6.20288 19.5957 10.4435V10.5304C19.5435 13.2869 18.0044 15.8348 16.1174 17.8261C15.0382 18.9467 13.8331 19.9388 12.5261 20.7826C12.1766 21.0849 11.6582 21.0849 11.3087 20.7826C9.3602 19.5143 7.65007 17.9131 6.25653 16.0522C5.01449 14.4294 4.3093 12.4597 4.23914 10.4174L4.23914 10.3913Z" stroke="#4E4E4E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="11.9174" cy="10.5391" r="2.46087" stroke="#4E4E4E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+
+            <select class="bg-transparent appearance-none text-[#4E4E4E] text-lg md:text-xl focus:outline-none w-full px-2 cursor-pointer">
+              <option>Location</option>
+              <option>Dhaka</option>
+              <option>Chittagong</option>
+            </select>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="2"
+              stroke="currentColor"
+              class="w-4 h-4 text-gray-500 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </div>
+
+          <!-- Hospital -->
+          <div class="relative md:w-[25%] flex items-center space-x-2 border-b md:border-b-0 md:border-r border-[#C7C7C7] md:pr-4 pb-2 md:pb-0">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="11.5789" cy="7.27803" r="4.77803" stroke="#4E4E4E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M4.00002 18.7014C3.99873 18.3655 4.07385 18.0337 4.2197 17.7311C4.67736 16.8158 5.96798 16.3307 7.03892 16.111C7.81128 15.9462 8.59431 15.836 9.38217 15.7815C10.8408 15.6533 12.3079 15.6533 13.7666 15.7815C14.5544 15.8367 15.3374 15.9468 16.1099 16.111C17.1808 16.3307 18.4714 16.77 18.9291 17.7311C19.2224 18.3479 19.2224 19.064 18.9291 19.6808C18.4714 20.6419 17.1808 21.0812 16.1099 21.2918C15.3384 21.4634 14.5551 21.5766 13.7666 21.6304C12.5794 21.7311 11.3866 21.7494 10.1968 21.6854C9.92221 21.6854 9.65677 21.6854 9.38217 21.6304C8.59663 21.5773 7.81632 21.4641 7.04807 21.2918C5.96798 21.0812 4.68652 20.6419 4.2197 19.6808C4.0746 19.3747 3.99955 19.0401 4.00002 18.7014Z" stroke="#4E4E4E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+
+            <select class="appearance-none bg-transparent text-[#4E4E4E] text-lg md:text-xl focus:outline-none w-full cursor-pointer px-2">
+              <option>Hospital</option>
+              <option>Apollo</option>
+              <option>Square</option>
+            </select>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="2"
+              stroke="currentColor"
+              class="w-4 h-4 text-gray-500 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </div>
+
+          <!-- Doctor name -->
+          <input
+            type="text"
+            placeholder="Doctor name"
+            class="bg-transparent text-[#4E4E4E] focus:outline-none text-lg md:text-xl flex-1 border-b  md:border-b-0 border-[#C7C7C7] pb-2 md:pb-0"
+          />
+
+          <!-- Search button -->
+          <div class="flex justify-center md:justify-end pt-1 md:pt-0">
+            <button
+              class="bg-[#363636] text-white rounded-full p-2 hover:bg-gray-800 transition w-10 h-10 flex items-center justify-center cursor-pointer">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"
+                class="w-5 h-5">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats div -->
+  <div class="bg-[#3F54F3] text-white py-12">
+    <div class="container">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div class="flex flex-col items-start text-left gap-1 md:border-r md:border-[#FFFFFF47] md:pr-8">
+              <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-2 text_drop_shadow">2500+</h2>
+              <p class="text-white/70 text-sm md:text-base">Verified Doctors</p>
+              <p class="text-white/70 text-sm md:text-base">Across All Specialities</p>
+          </div>
+
+          <div class="flex flex-col items-start text-left gap-1 md:border-r md:border-[#FFFFFF47] md:pr-8">
+              <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-2 text_drop_shadow">40+</h2>
+              <p class="text-white/70 text-sm md:text-base">Medical Departments</p>
+              <p class="text-white/70 text-sm md:text-base">Complete Coverage</p>
+          </div>
+
+          <div class="flex flex-col items-start text-left gap-1 md:border-r md:border-[#FFFFFF47] md:pr-8">
+              <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-2 text_drop_shadow">15K+</h2>
+              <p class="text-white/70 text-sm md:text-base">Patient Reviews</p>
+              <p class="text-white/70 text-sm md:text-base">Authentic Feedback</p>
+          </div>
+
+          <div class="flex flex-col items-start gap-1  text-left md:pl-8">
+              <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-2 text_drop_shadow">98%</h2>
+              <p class="text-white/70 text-sm md:text-base">Satisfaction Rate</p>
+              <p class="text-white/70 text-sm md:text-base">Trusted By Patients</p>
+          </div>
+        </div>
+    </div>
+  </div>
+
+  <div>
+      <div class="container py-10 md:py-12 lg:py-16">
+        <div class="flex items-center justify-between mb-6 lg:mb-12">
+            <h1 class="text-2xl lg:text-4xl font-semibold text-[#2E2E2E]">Most Popular</h1>
+            <button class="px-5 lg:px-8 py-2 lg:py-3 border border-[#DDDDDD] text-[#3F54F3] rounded-full text-sm lg:text-lg font-semibold hover:bg-blue-50 transition-colors cursor-pointer">
+                View All
+            </button>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-3 lg:gap-6">
+            <div class="bg-white rounded-lg lg:rounded-2xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                <div class="aspect-square bg-gray-200 overflow-hidden">
+                    <img src="./img/image3009.png" class="w-full h-full object-cover">
+                </div>
+                <div class="p-3 lg:p-5">
+                    <span class="bg-[#F5F5F5] pl-3 py-2 rounded-full text-xs font-medium text-[#4E4E4E] inline-block">Cardiologist</span>
+                    <h3 class="text-lg lg:text-xl font-medium text-[#2E2E2E] mb-1 lg:mb-2 mt-2 lg:mt-3">Dr. Abu Taher</h3>
+                    <p class="text-xs text-[#808080] mb-2 lg:mb-4">Lorem ipsum dolor sit adipiscing elit amet, tempor...</p>
+                    <p class="text-lg font-medium text-[#3F54F3] mb-2 lg:mb-4">$1000/<span class="text-xs text-[#4E4E4E] font-normal">person</span></p>
+                    <button class="w-full text-[#3D3D3D] py-2 px-1 lg:px-4 border border-[#D5D5D5] rounded-lg text-xs lg:text-base font-medium hover:bg-gray-50 transition-colors cursor-pointer">
+                        Book Appointment
+                    </button>
+                </div>
+            </div>
+            <div class="bg-white rounded-lg lg:rounded-2xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                <div class="aspect-square bg-gray-200 overflow-hidden">
+                    <img src="./img/image3009.png" class="w-full h-full object-cover">
+                </div>
+                <div class="p-3 lg:p-5">
+                    <span class="bg-[#F5F5F5] pl-3 py-2 rounded-full text-xs font-medium text-[#4E4E4E] inline-block">Cardiologist</span>
+                    <h3 class="text-lg lg:text-xl font-medium text-[#2E2E2E] mb-1 lg:mb-2 mt-2 lg:mt-3">Dr. Abu Taher</h3>
+                    <p class="text-xs text-[#808080] mb-2 lg:mb-4">Lorem ipsum dolor sit adipiscing elit amet, tempor...</p>
+                    <p class="text-lg font-medium text-[#3F54F3] mb-2 lg:mb-4">$1000/<span class="text-xs text-[#4E4E4E] font-normal">person</span></p>
+                    <button class="w-full text-[#3D3D3D] py-2 px-1 lg:px-4 border border-[#D5D5D5] rounded-lg text-xs lg:text-base font-medium hover:bg-gray-50 transition-colors cursor-pointer">
+                        Book Appointment
+                    </button>
+                </div>
+            </div>
+            <div class="bg-white rounded-lg lg:rounded-2xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                <div class="aspect-square bg-gray-200 overflow-hidden">
+                    <img src="./img/image3009.png" class="w-full h-full object-cover">
+                </div>
+                <div class="p-3 lg:p-5">
+                    <span class="bg-[#F5F5F5] pl-3 py-2 rounded-full text-xs font-medium text-[#4E4E4E] inline-block">Cardiologist</span>
+                    <h3 class="text-lg lg:text-xl font-medium text-[#2E2E2E] mb-1 lg:mb-2 mt-2 lg:mt-3">Dr. Abu Taher</h3>
+                    <p class="text-xs text-[#808080] mb-2 lg:mb-4">Lorem ipsum dolor sit adipiscing elit amet, tempor...</p>
+                    <p class="text-lg font-medium text-[#3F54F3] mb-2 lg:mb-4">$1000/<span class="text-xs text-[#4E4E4E] font-normal">person</span></p>
+                    <button class="w-full text-[#3D3D3D] py-2 px-1 lg:px-4 border border-[#D5D5D5] rounded-lg text-xs lg:text-base font-medium hover:bg-gray-50 transition-colors cursor-pointer">
+                        Book Appointment
+                    </button>
+                </div>
+            </div>
+            <div class="bg-white rounded-lg lg:rounded-2xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                <div class="aspect-square bg-gray-200 overflow-hidden">
+                    <img src="./img/image3009.png" class="w-full h-full object-cover">
+                </div>
+                <div class="p-3 lg:p-5">
+                    <span class="bg-[#F5F5F5] pl-3 py-2 rounded-full text-xs font-medium text-[#4E4E4E] inline-block">Cardiologist</span>
+                    <h3 class="text-lg lg:text-xl font-medium text-[#2E2E2E] mb-1 lg:mb-2 mt-2 lg:mt-3">Dr. Abu Taher</h3>
+                    <p class="text-xs text-[#808080] mb-2 lg:mb-4">Lorem ipsum dolor sit adipiscing elit amet, tempor...</p>
+                    <p class="text-lg font-medium text-[#3F54F3] mb-2 lg:mb-4">$1000/<span class="text-xs text-[#4E4E4E] font-normal">person</span></p>
+                    <button class="w-full text-[#3D3D3D] py-2 px-1 lg:px-4 border border-[#D5D5D5] rounded-lg text-xs lg:text-base font-medium hover:bg-gray-50 transition-colors cursor-pointer">
+                        Book Appointment
+                    </button>
+                </div>
+            </div>
+            <div class="bg-white rounded-lg lg:rounded-2xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                <div class="aspect-square bg-gray-200 overflow-hidden">
+                    <img src="./img/image3009.png" class="w-full h-full object-cover">
+                </div>
+                <div class="p-3 lg:p-5">
+                    <span class="bg-[#F5F5F5] pl-3 py-2 rounded-full text-xs font-medium text-[#4E4E4E] inline-block">Cardiologist</span>
+                    <h3 class="text-lg lg:text-xl font-medium text-[#2E2E2E] mb-1 lg:mb-2 mt-2 lg:mt-3">Dr. Abu Taher</h3>
+                    <p class="text-xs text-[#808080] mb-2 lg:mb-4">Lorem ipsum dolor sit adipiscing elit amet, tempor...</p>
+                    <p class="text-lg font-medium text-[#3F54F3] mb-2 lg:mb-4">$1000/<span class="text-xs text-[#4E4E4E] font-normal">person</span></p>
+                    <button class="w-full text-[#3D3D3D] py-2 px-1 lg:px-4 border border-[#D5D5D5] rounded-lg text-xs lg:text-base font-medium hover:bg-gray-50 transition-colors cursor-pointer">
+                        Book Appointment
+                    </button>
+                </div>
+            </div>
+            <div class="bg-white rounded-lg lg:rounded-2xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                <div class="aspect-square bg-gray-200 overflow-hidden">
+                    <img src="./img/image3009.png" class="w-full h-full object-cover">
+                </div>
+                <div class="p-3 lg:p-5">
+                    <span class="bg-[#F5F5F5] pl-3 py-2 rounded-full text-xs font-medium text-[#4E4E4E] inline-block">Cardiologist</span>
+                    <h3 class="text-lg lg:text-xl font-medium text-[#2E2E2E] mb-1 lg:mb-2 mt-2 lg:mt-3">Dr. Abu Taher</h3>
+                    <p class="text-xs text-[#808080] mb-2 lg:mb-4">Lorem ipsum dolor sit adipiscing elit amet, tempor...</p>
+                    <p class="text-lg font-medium text-[#3F54F3] mb-2 lg:mb-4">$1000/<span class="text-xs text-[#4E4E4E] font-normal">person</span></p>
+                    <button class="w-full text-[#3D3D3D] py-2 px-1 lg:px-4 border border-[#D5D5D5] rounded-lg text-xs lg:text-base font-medium hover:bg-gray-50 transition-colors cursor-pointer">
+                        Book Appointment
+                    </button>
+                </div>
+            </div>
+            <div class="bg-white rounded-lg lg:rounded-2xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                <div class="aspect-square bg-gray-200 overflow-hidden">
+                    <img src="./img/image3009.png" class="w-full h-full object-cover">
+                </div>
+                <div class="p-3 lg:p-5">
+                    <span class="bg-[#F5F5F5] pl-3 py-2 rounded-full text-xs font-medium text-[#4E4E4E] inline-block">Cardiologist</span>
+                    <h3 class="text-lg lg:text-xl font-medium text-[#2E2E2E] mb-1 lg:mb-2 mt-2 lg:mt-3">Dr. Abu Taher</h3>
+                    <p class="text-xs text-[#808080] mb-2 lg:mb-4">Lorem ipsum dolor sit adipiscing elit amet, tempor...</p>
+                    <p class="text-lg font-medium text-[#3F54F3] mb-2 lg:mb-4">$1000/<span class="text-xs text-[#4E4E4E] font-normal">person</span></p>
+                    <button class="w-full text-[#3D3D3D] py-2 px-1 lg:px-4 border border-[#D5D5D5] rounded-lg text-xs lg:text-base font-medium hover:bg-gray-50 transition-colors cursor-pointer">
+                        Book Appointment
+                    </button>
+                </div>
+            </div>
+            <div class="bg-white rounded-lg lg:rounded-2xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                <div class="aspect-square bg-gray-200 overflow-hidden">
+                    <img src="./img/image3009.png" class="w-full h-full object-cover">
+                </div>
+                <div class="p-3 lg:p-5">
+                    <span class="bg-[#F5F5F5] pl-3 py-2 rounded-full text-xs font-medium text-[#4E4E4E] inline-block">Cardiologist</span>
+                    <h3 class="text-lg lg:text-xl font-medium text-[#2E2E2E] mb-1 lg:mb-2 mt-2 lg:mt-3">Dr. Abu Taher</h3>
+                    <p class="text-xs text-[#808080] mb-2 lg:mb-4">Lorem ipsum dolor sit adipiscing elit amet, tempor...</p>
+                    <p class="text-lg font-medium text-[#3F54F3] mb-2 lg:mb-4">$1000/<span class="text-xs text-[#4E4E4E] font-normal">person</span></p>
+                    <button class="w-full text-[#3D3D3D] py-2 px-1 lg:px-4 border border-[#D5D5D5] rounded-lg text-xs lg:text-base font-medium hover:bg-gray-50 transition-colors cursor-pointer">
+                        Book Appointment
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+  </div>
+
+  <div class="bg-[#F9F9F9]">
+    <div class="container py-10 md:py-12 lg:py-16">
+        <div class="flex items-center justify-between mb-6 lg:mb-12">
+            <h1 class="text-2xl lg:text-4xl font-semibold text-[#2E2E2E]">Near You</h1>
+            <button class="px-5 lg:px-8 py-2 lg:py-3 bg-white border border-[#DDDDDD] text-[#3F54F3] rounded-full text-sm lg:text-lg font-semibold hover:bg-blue-50 transition-colors cursor-pointer">
+                View All
+            </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <a href="#">
+            <div class="relative rounded-2xl overflow-hidden shadow-lg group cursor-pointer">
+                <img src="./img/img2.png" class="w-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-black/20 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 right-0 text-center p-3 lg:p-6 text-white">
+                    <h3 class="text-xl lg:text-2xl font-semibold mb-1">Dr. Mosharrof Hossain</h3>
+                    <p class="text-white text-sm opacity-95">Cardiologist</p>
+                    <p class="text-white text-xs mt-1 opacity-95">MBBS, FCPS (Medicine)</p>
+                </div>
+            </div>
+          </a>
+          <a href="#">
+            <div class="relative rounded-2xl overflow-hidden shadow-lg group cursor-pointer">
+                <img src="./img/img2.png" class="w-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-black/20 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 right-0 text-center p-3 lg:p-6 text-white">
+                    <h3 class="text-xl lg:text-2xl font-semibold mb-1">Dr. Mosharrof Hossain</h3>
+                    <p class="text-white text-sm opacity-95">Cardiologist</p>
+                    <p class="text-white text-xs mt-1 opacity-95">MBBS, FCPS (Medicine)</p>
+                </div>
+            </div>
+          </a>
+          <a href="#">
+            <div class="relative rounded-2xl overflow-hidden shadow-lg group cursor-pointer">
+                <img src="./img/img2.png" class="w-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-black/20 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 right-0 text-center p-3 lg:p-6 text-white">
+                    <h3 class="text-xl lg:text-2xl font-semibold mb-1">Dr. Mosharrof Hossain</h3>
+                    <p class="text-white text-sm opacity-95">Cardiologist</p>
+                    <p class="text-white text-xs mt-1 opacity-95">MBBS, FCPS (Medicine)</p>
+                </div>
+            </div>
+          </a>
+          <a href="#">
+            <div class="relative rounded-2xl overflow-hidden shadow-lg group cursor-pointer">
+                <img src="./img/img2.png" class="w-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-black/20 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 right-0 text-center p-3 lg:p-6 text-white">
+                    <h3 class="text-xl lg:text-2xl font-semibold mb-1">Dr. Mosharrof Hossain</h3>
+                    <p class="text-white text-sm opacity-95">Cardiologist</p>
+                    <p class="text-white text-xs mt-1 opacity-95">MBBS, FCPS (Medicine)</p>
+                </div>
+            </div>
+          </a>
+          <a href="#">
+            <div class="relative rounded-2xl overflow-hidden shadow-lg group cursor-pointer">
+                <img src="./img/img2.png" class="w-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-black/20 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 right-0 text-center p-3 lg:p-6 text-white">
+                    <h3 class="text-xl lg:text-2xl font-semibold mb-1">Dr. Mosharrof Hossain</h3>
+                    <p class="text-white text-sm opacity-95">Cardiologist</p>
+                    <p class="text-white text-xs mt-1 opacity-95">MBBS, FCPS (Medicine)</p>
+                </div>
+            </div>
+          </a>
+          <a href="#">
+            <div class="relative rounded-2xl overflow-hidden shadow-lg group cursor-pointer">
+                <img src="./img/img2.png" class="w-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-black/20 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 right-0 text-center p-3 lg:p-6 text-white">
+                    <h3 class="text-xl lg:text-2xl font-semibold mb-1">Dr. Mosharrof Hossain</h3>
+                    <p class="text-white text-sm opacity-95">Cardiologist</p>
+                    <p class="text-white text-xs mt-1 opacity-95">MBBS, FCPS (Medicine)</p>
+                </div>
+            </div>
+          </a>
+        </div>
+    </div>
+  </div>
+
+  <div class="bg-white">
+    <div class="container py-10 md:py-12 lg:py-16">
+      <div class="text-center mb-4 md:mb-8 lg:mb-10">
+        <p class="text-[#ED6330] text-xl md:text-2xl font-medium">Featured</p>
+        <h2 class="text-2xl lg:text-[40px] text-[#4E4E4E] font-semibold mt-1 lg:mt-2">Enjoy Best Service From Featured Hospital</h2>
+        <p class="text-[#4E4E4E] text-base lg:text-xl mt-2 lg:mt-3 opacity-70">
+          Featured hospital are mostly highlighted and popular recently. You can take better service from them.
+        </p>
+      </div>
+
+      <div class="relative">
+        <!-- Custom Arrows -->
+        <button class="prev absolute hidden md:block -left-2 xl:-left-10 top-1/2 -translate-y-1/2 z-20 cursor-pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-gray-700 hover:text-gray-900 transition"
+            fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+
+        <button class="next absolute hidden md:block -right-2 xl:-right-10 top-1/2 -translate-y-1/2 z-20 cursor-pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-gray-700 hover:text-gray-900 transition"
+            fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+
+        <!-- Swiper Slider -->
+        <div class="swiper">
+          <div class="swiper-wrapper">
+
+            <!-- Slide 1 -->
+            <div class="swiper-slide rounded-xl md:rounded-2xl overflow-hidden relative">
+              <img src="./img/Rectangle394.png" class="w-full object-cover" />
+              <div class="absolute inset-0 bg-black/40 lg:bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+              <div class="absolute top-3/5 -translate-y-1/2 md:-translate-0 md:bottom-5 w-full text-center text-white">
+                <h3 class="text-2xl md:text-3xl leading-8 lg:text-5xl text-white font-semibold">Ibne Sina Hospital & Faco Center</h3>
+                <p class="md:mt-6 text-base leading-5 lg:text-2xl">Sector-4, Road-3, House-12, Uttara, Dhaka</p>
+              </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="swiper-slide rounded-xl md:rounded-2xl overflow-hidden relative">
+              <img src="./img/Rectangle394.png" class="w-full object-cover" />
+              <div class="absolute inset-0 bg-black/40 lg:bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+              <div class="absolute top-3/5 -translate-y-1/2 md:-translate-0  md:bottom-5 w-full text-center text-white">
+                <h3 class="text-2xl md:text-3xl leading-8 lg:text-5xl text-white font-semibold">Popular Diagnostic Center</h3>
+                <p class="md:mt-6 text-base leading-5 lg:text-2xl">Dhanmondi, Dhaka</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <!-- Pagination Dots -->
+        <div class="swiper-pagination mt-4"></div>
+      </div>
+
+      <div class="text-center mt-4 md:mt-8 lg:mt-12">
+        <a href="#" class="px-6 py-3 text-sm md:text-xl font-medium border border-[#DDDDDD] text-[#3F54F3] rounded-full">
+          Book Appointment 
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-4 md:size-5 ml-2 inline">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-[#3F54F3] relative">
+    <img class="absolute bottom-0 right-0 w-[135px] md:w-[315px]" src="./img/Vectorleft.png" alt="">
+    <img class="absolute left-0 w-[170px] md:w-[629px]" src="./img/Vectorright.png" alt="">
+    <div class="container">
+      <div class="py-6 md:py-12 lg:py-16">
+        <div class="text-center">
+          <h1 class="text-white text-3xl md:text-5xl lg:text-[64px] font-semibold">How it works</h1>
+          <p class="text-sm md:text-base text-white leading-4 md:leading-6 mt-3 md:mt-5 opacity-70">DoctoLink makes it easy for you to find and book the right doctor nearby — anytime, <br class="hidden md:block"> anywhere. Just search, choose, and confirm your appointment in minutes.</p>
+        </div>
+
+        <div class="py-5 md:py-12 lg:py-16">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-5 lg:gap-8">
+            <div class="bg-white py-5 md:py-10 px-3 md:px-10 rounded-2xl flex flex-col items-center gap-3 md:gap-5 text-center">
+              <img class="w-[120px] md:w-[150px] lg:w-[171px]" src="./img/SearchImg.png" alt="">
+              <h1 class="text-xl md:text-2xl font-semibold text-[#4E4E4E]">Search by Specialty or Location</h1>
+              <p class="text-sm md:text-base text-[#4E4E4E]">Find doctors by specialty, hospital, or your current area — whatever suits your need.</p>
+            </div>
+            <div class="bg-white py-5 md:py-10 px-3 md:px-10 rounded-2xl flex flex-col items-center gap-3 md:gap-5 text-center">
+              <img class="w-[120px] md:w-[150px] lg:w-[171px]" src="./img/Appointmentimg.png" alt="">
+              <h1 class="text-xl md:text-2xl font-semibold text-[#4E4E4E]">Book Your Appointment</h1>
+              <p class="text-sm md:text-base text-[#4E4E4E]">Select a time that fits your schedule and confirm instantly — no waiting line.</p>
+            </div>
+            <div class="bg-white py-5 md:py-10 px-3 md:px-10 rounded-2xl flex flex-col items-center gap-3 md:gap-5 text-center">
+              <img class="w-[120px] md:w-[150px] lg:w-[171px]" src="./img/Visitimg.png" alt="">
+              <h1 class="text-xl md:text-2xl font-semibold text-[#4E4E4E]">Visit or Consult Online</h1>
+              <p class="text-sm md:text-base text-[#4E4E4E]">Attend your appointment at the hospital or consult online — whichever is convenient.</p>
+            </div>
+          </div>
+        </div>
+        <div class="text-center mt-4 md:mt-8 lg:mt-12">
+          <a href="#" class="px-8 md:px-14 py-3 md:py-4 text-sm md:text-xl font-medium border border-[#FFFFFF66] text-white rounded-full">
+            Learn More
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-4 md:size-5 ml-2 inline">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white">
+    <div class="container">
+      <div class="py-7 md:py-12 lg:py-16 pb-[225px] lg:pb-[230px]">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+          <!-- Left Content -->
+          <div class="pt-2">
+            <p class="text-[#ED6330] text-2xl font-medium mb-4 lg:mb-4">Our Vision</p>
+            <h2 class="text-3xl md:text-5xl lg:text-6xl text-[#4E4E4E] font-semibold leading-tight mb-6 lg:mb-8">
+              Connecting Patients <br class="hidden md:block" /> with Excellence
+            </h2>
+            <p class="text-#4E4E4E text-sm md:text-base mb-4 lg:mb-6 opacity-70">
+              MedConnect Bangladesh bridges the gap between patients seeking quality healthcare and the nation's most qualified medical professionals. Our comprehensive platform features verified doctors across all medical specialties,
+            </p>
+            <p class="text-#4E4E4E text-sm md:text-base mb-4 lg:mb-6 opacity-70">
+              We believe every patient deserves access to transparent, reliable information about healthcare providers. Our mission is to empower patients and caregivers with the tools they need to make informed decisions about their medical care
+            </p>
+            <div class="mt-8 lg:mt-20">
+              <a href="#" class="px-8 md:px-14 py-3 md:py-4 text-sm md:text-xl font-medium border border-[#DDDDDD] text-[#4E4E4E] rounded-full">
+                Learn More
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-4 md:size-5 ml-2 inline">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Images -->
+          <div class="relative flex items-center">
+            <!-- Top Image -->
+            <div class="w-72 md:w-80 overflow-hidden mb-6 ml-5 md:ml-10 lg:ml-20">
+              <img src="./img/topImg.png" alt="Doctor consulting patient" class="w-full h-full object-cover" />
+            </div>
+
+            <!-- Bottom Image (overlay) -->
+            <div class="w-60 md:w-72 absolute bottom-[-195px] right-[35px] md:right-[40px] md:bottom-[-1px] lg:bottom-[-175px] lg:right-[80px]">
+              <img src="./img/bottomImg.png" alt="Medical team" class="w-full h-full object-cover" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-[#F8F8F8]">
+    <div class="container">
+      <div class="py-7 md:py-12 lg:py-16">
+        <div class="text-center">
+          <p class="text-[#ED6330] text-xl md:text-2xl font-medium mb-2 lg:mb-4">All In One</p>
+          <h1 class="text-3xl md:text-[40px] text-[#4E4E4E] font-semibold py-3">Complete Medical Specialty Coverage</h1>
+          <p class="text-base md:text-xl text-[#4E4E4E] opacity-70">Featured hospital are mostly highlighted and popular in the recent time you can take the <br class="hidden md:block"> best service from the featured hospital</p>
+        </div>
+
+        <div class="py-5 md:py-7 lg:py-10 grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-8">
+          <div class="bg-white rounded-2xl px-4 py-3 md:px-6 md:py-4 flex gap-2 md:gap-4 gridDropShadow">
+            <img class="w-12 h-12" src="./img/Cardiology.png" alt="">
+            <div>
+              <h1 class="text-xl md:text-2xl text-[#4E4E4E] font-semibold pb-1 md:pb-2">Cardiology</h1>
+              <p class="text-sm md:text-base text-[#4E4E4E] opacity-70">Heart specialists, cardiac surgeons, and interventional cardiologists withproven track records in treating cardiovascular conditions.</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl px-4 py-3 md:px-6 md:py-4 flex gap-2 md:gap-4 gridDropShadow">
+            <img class="w-12 h-12" src="./img/Neurology.png" alt="">
+            <div>
+              <h1 class="text-xl md:text-2xl text-[#4E4E4E] font-semibold pb-1 md:pb-2">Neurology</h1>
+              <p class="text-sm md:text-base text-[#4E4E4E] opacity-70">Neurologists and neurosurgeons specializing in brain, spine, and nervoussystem disorders with advanced training.</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl px-4 py-3 md:px-6 md:py-4 flex gap-2 md:gap-4 gridDropShadow">
+            <img class="w-12 h-12" src="./img/Orthopaedics.png" alt="">
+            <div>
+              <h1 class="text-xl md:text-2xl text-[#4E4E4E] font-semibold pb-1 md:pb-2">Orthopaedics</h1>
+              <p class="text-sm md:text-base text-[#4E4E4E] opacity-70">Orthopedic surgeons and specialists for bone, joint, and musculoskeletalsystem treatments and procedures</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl px-4 py-3 md:px-6 md:py-4 flex gap-2 md:gap-4 gridDropShadow">
+            <img class="w-12 h-12" src="./img/Paediatrics.png" alt="">
+            <div>
+              <h1 class="text-xl md:text-2xl text-[#4E4E4E] font-semibold pb-1 md:pb-2">Paediatrics</h1>
+              <p class="text-sm md:text-base text-[#4E4E4E] opacity-70">Child health specialists, neonatologists, and pediatric surgeons dedicatedto comprehensive care for infants and children</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl px-4 py-3 md:px-6 md:py-4 flex gap-2 md:gap-4 gridDropShadow">
+            <img class="w-12 h-12" src="./img/Oncology.png" alt="">
+            <div>
+              <h1 class="text-xl md:text-2xl text-[#4E4E4E] font-semibold pb-1 md:pb-2">Oncology</h1>
+              <p class="text-sm md:text-base text-[#4E4E4E] opacity-70">Cancer specialists including medical, surgical, and radiation oncologistswith expertise in cancer diagnosis and treatment.</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl px-4 py-3 md:px-6 md:py-4 flex gap-2 md:gap-4 gridDropShadow">
+            <img class="w-12 h-12" src="./img/Ophthalmology.png" alt="">
+            <div>
+              <h1 class="text-xl md:text-2xl text-[#4E4E4E] font-semibold pb-1 md:pb-2">Ophthalmology</h1>
+              <p class="text-sm md:text-base text-[#4E4E4E] opacity-70">Eye care specialists and surgeons treating vision problems, cataracts, glaucoma, and retinal conditions.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-[#142E58] relative">
+    <img class="absolute left-0 w-[70px] md:w-[200px] lg:w-[250px]" src="./img/Vectorright2.png" alt="">
+    <div class="container">
+      <div class="py-7 md:py-12 lg:py-16">
+        <div class="text-center">
+          <p class="text-[#FFD400] text-xl md:text-2xl font-medium mb-2 lg:mb-4">Key Feature</p>
+          <h1 class="text-2xl md:text-[40px] text-white font-semibold py-3">Smart, Secure & Seamless Doctor Booking</h1>
+          <p class="text-base md:text-xl text-white opacity-70">From finding specialists to confirming appointments, every feature is built to simplify your healthcare journey.</p>
+        </div>
+
+        <div class="py-5 md:py-7 lg:py-10 grid grid-cols-1 gap-3 lg:gap-6">
+          <div class="bg-[#FFFFFF0D] rounded-2xl px-4 py-3 md:px-6 md:py-4 flex gap-4 md:gap-5">
+            <div class="text-center">
+              <div class="px-3 py-3 md:px-4 md:py-4 mt-1 bg-white rounded inline-block">
+                <img class="w-10 h-10  md:w-12 md:h-12 inline-block" src="./img/Appointmen.png" alt="">
+              </div>
+            </div>
+            <div class="w-[calc(100%-90px)]">
+              <h1 class="text-xl md:text-2xl text-white font-semibold pb-1">Online Appointment Booking</h1>
+              <p class="text-sm md:text-base text-white opacity-70 lg:mr-10">Schedule consultations directly through the platform with real-time availability, automated confirmations, and appointment reminders via SMS and email.</p>
+            </div>
+          </div>
+          <div class="bg-[#FFFFFF0D] rounded-2xl px-4 py-3 md:px-6 md:py-4 flex gap-3 md:gap-4">
+            <div class="text-center">
+              <div class="px-3 py-3 md:px-4 md:py-4 mt-1 bg-white rounded inline-block">
+                <img class="w-10 h-10  md:w-12 md:h-12 inline-block" src="./img/Telemedicine.png" alt="">
+              </div>
+            </div>
+            <div class="w-[calc(100%-90px)]">
+              <h1 class="text-xl md:text-2xl text-white font-semibold pb-1">Telemedicine Integration</h1>
+              <p class="text-sm md:text-base text-white opacity-70 lg:mr-10">Connect with doctors virtually through secure video consultations, perfect for follow-ups, second opinions, and non-emergency medical advice.</p>
+            </div>
+          </div>
+          <div class="bg-[#FFFFFF0D] rounded-2xl px-4 py-3 md:px-6 md:py-4 flex gap-3 md:gap-4">
+            <div class="text-center">
+              <div class="px-3 py-3 md:px-4 md:py-4 mt-1 bg-white rounded inline-block">
+                <img class="w-10 h-10  md:w-12 md:h-12 inline-block" src="./img/Notifications.png" alt="">
+              </div>
+            </div>
+            <div class="w-[calc(100%-90px)]">
+              <h1 class="text-xl md:text-2xl text-white font-semibold pb-1">Smart Notifications</h1>
+              <p class="text-sm md:text-base text-white opacity-70 lg:mr-10">Receive timely updates about appointment confirmations, doctor responses, prescription uploads, and health tips customized to your needs.</p>
+            </div>
+          </div>
+          <div class="bg-[#FFFFFF0D] rounded-2xl px-4 py-3 md:px-6 md:py-4 flex gap-3 md:gap-4">
+            <div class="text-center">
+              <div class="px-3 py-3 md:px-4 md:py-4 mt-1 bg-white rounded inline-block">
+                <img class="w-10 h-10  md:w-12 md:h-12 inline-block" src="./img/Medical.png" alt="">
+              </div>
+            </div>
+            <div class="w-[calc(100%-90px)]">
+              <h1 class="text-xl md:text-2xl text-white font-semibold pb-1">Medical Records Access</h1>
+              <p class="text-sm md:text-base text-white opacity-70 lg:mr-10">Securely store and access your medical history, prescriptions, test results, and consultation notes all in one centralized location.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-[#F8F8F8]">
+    <div class="container">
+      <div class="py-7 md:py-12 lg:py-16">
+        <div class="text-center">
+          <p class="text-[#ED6330] text-xl md:text-2xl font-medium mb-2">Frequently Asked Questions</p>
+          <h1 class="text-3xl md:text-[40px] text-[#4E4E4E] font-semibold py-2 md:py-3 md:pb-5">We’ve answered all your questions</h1>
+        </div>
+
+        <div class="space-y-4 md:space-y-6 mb-5 md:mb-12 md:mt-8">
+            <!-- Question 1 -->
+            <div class="bg-white rounded-lg shadow-sm">
+                <button id="button-1" onclick="toggleAccordion(1)" class="w-full px-6 py-5 flex items-center justify-between text-left transition-colors rounded-lg cursor-pointer">
+                    <span id="title-1" class="text-lg md:text-2xl font-semibold text-[#4E4E4E] pr-4 transition-colors">What is DoctoLink?</span>
+                    <svg id="icon-1" class="w-6 h-6 text-gray-600 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                    </svg>
+                </button>
+                <div id="content-1" class="hidden px-6 pb-5">
+                    <p class="text-[#4E4E4E] text-base md:text-xl opacity-70 leading-relaxed">DoctoLink is an online healthcare platform that connects patients with verified doctors. We make it easy to find and book appointments with healthcare professionals across various specialties.</p>
+                </div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="bg-white rounded-lg shadow-sm">
+                <button id="button-2" onclick="toggleAccordion(2)" class="w-full px-6 py-5 flex items-center justify-between text-left transition-colors rounded-lg cursor-pointer">
+                    <span id="title-2" class="text-lg md:text-2xl font-semibold text-[#4E4E4E] pr-4 transition-colors" style="color: #2B4F30;">How can I book a doctor through DoctoLink?</span>
+                    <svg id="icon-2" class="w-6 h-6 text-gray-600 transform transition-transform duration-300 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"></path>
+                    </svg>
+                </button>
+                <div id="content-2" class="px-6 pb-5">
+                    <p class="text-[#4E4E4E] text-base md:text-xl opacity-70 leading-relaxed">Simply search for your desired doctor or specialty, select your preferred doctor, choose a suitable time, and confirm your booking. You'll receive a confirmation message with all the appointment details.</p>
+                </div>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="bg-white rounded-lg shadow-sm">
+                <button id="button-3" onclick="toggleAccordion(3)" class="w-full px-6 py-5 flex items-center justify-between text-left transition-colors rounded-lg cursor-pointer">
+                    <span id="title-3" class="text-lg md:text-2xl font-semibold text-[#4E4E4E] pr-4 transition-colors">Are the doctors on DoctoLink verified?</span>
+                    <svg id="icon-3" class="w-6 h-6 text-gray-600 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                    </svg>
+                </button>
+                <div id="content-3" class="hidden px-6 pb-5">
+                    <p class="text-[#4E4E4E] text-base md:text-xl opacity-70 leading-relaxed">Yes, all doctors on DoctoLink are thoroughly verified. We check their credentials, licenses, and professional qualifications to ensure you receive care from qualified healthcare professionals.</p>
+                </div>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="bg-white rounded-lg shadow-sm">
+                <button id="button-4" onclick="toggleAccordion(4)" class="w-full px-6 py-5 flex items-center justify-between text-left transition-colors rounded-lg cursor-pointer">
+                    <span id="title-4" class="text-lg md:text-2xl font-semibold text-[#4E4E4E] pr-4 transition-colors">Is there any booking fee?</span>
+                    <svg id="icon-4" class="w-6 h-6 text-gray-600 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                    </svg>
+                </button>
+                <div id="content-4" class="hidden px-6 pb-5">
+                    <p class="text-[#4E4E4E] text-base md:text-xl opacity-70 leading-relaxed">Booking through DoctoLink is completely free. You only pay the consultation fee set by the doctor. There are no hidden charges or additional booking fees from our platform.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Call to Action -->
+        <div class="text-center">
+            <p class="text-[#4E4E4E] font-semibold text-lg md:text-2xl mb-6">Don't find your topic?</p>
+            <div class="mt-6 md:mt-12">
+              <a href="#" class="bg-[#26C6DA] px-8 md:px-10 py-3 md:py-5 text-sm md:text-xl font-medium text-[#4E4E4E] rounded-full">
+                Ask Your Question
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-4 md:size-5 ml-2 inline">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                </svg>
+              </a>
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="bg-[#FFFFFF]">
+    <div class="container">
+      <div class="py-7 md:py-12 lg:py-16">
+        <div class="text-center">
+          <p class="text-[#ED6330] text-xl md:text-2xl font-medium mb-2 lg:mb-3">REVIEW</p>
+          <h1 class="text-4xl md:text-[60px] text-[#444444] font-semibold mb-2 md:mb-4">Happy Clients</h1>
+          <p class="text-base md:text-xl text-[#000000CC] mb-5 md:mb-10">Cosmiro offers dermatologist-approved, natural beauty products with eco-friendly <br class="hidden md:block"> packaging—because your skin and the planet deserve the best</p>
+        </div>
+
+        <div class="py-5 md:py-7 lg:py-10 border-t border-[#F0F0F0]">
+          <div class="">
+              <div class="">
+                  <!-- Position title and nav buttons on the same line -->
+                  <div class="flex items-center justify-between mb-12">
+                      <h2 class="text-2xl md:text-[40px] font-medium text-[#1B1B1C]">Our Happy Clients</h2>
+                      
+                      <!-- Navigation Buttons -->
+                      <div class="flex gap-3">
+                          <button class="prev-btn flex items-center justify-center w-12 h-12 rounded-full bg-[#F5F5F5] text-gray-600 hover:bg-[#606060] hover:text-white transition-all cursor-pointer">
+                              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                              </svg>
+                          </button>
+                          <button class="next-btn flex items-center justify-center w-12 h-12 rounded-full bg-[#F5F5F5] text-gray-600 hover:bg-[#606060] hover:text-white transition-all cursor-pointer">
+                              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                              </svg>
+                          </button>
+                      </div>
+                  </div>
+
+                  <!-- Owl Carousel -->
+                  <div class="owl-carousel owl-theme testimonials-carousel">
+                      
+                      <div class="item">
+                          <div class="bg-white rounded-lg overflow-hidden">
+                              <div class="flex flex-col md:flex-row gap-6">
+                                  <div class="md:w-1/3">
+                                      <img src="img/Client1.png" alt="Md. Moniruzzaman" class="w-[120px] md:w-[180px] object-cover">
+                                  </div>
+                                  <div class="md:w-2/3 flex flex-col justify-center">
+                                      <p class="text-[#000000CC] text-base mb-6 leading-relaxed">
+                                          DoctoLink made it so easy to find a specialist near my area. I booked my appointment in just a few minutes and the doctor was amazing. Highly recommended!
+                                      </p>
+                                      <div>
+                                          <h3 class="text-[#444444] font-bold text-xl">Md. Moniruzzaman</h3>
+                                          <p class="text-[#5F5F63] text-sm md:text-base">Model</p>
+                                      </div>
+                                  </div>
+                              </div>
+                          </div>
+                      </div>
+
+                      <div class="item">
+                          <div class="bg-white rounded-lg overflow-hidden">
+                              <div class="flex flex-col md:flex-row gap-6 md:gap-8">
+                                  <div class="md:w-1/3">
+                                      <img src="./img/Client2.png" alt="Sabiha Saba" class="w-[120px] md:w-[180px] object-cover">
+                                  </div>
+                                  <div class="md:w-2/3 flex flex-col justify-center">
+                                      <p class="text-[#000000CC] text-base mb-6 leading-relaxed">
+                                          I didn't have to call or wait in line anymore. Through DoctoLink, I quickly found a top gynecologist nearby and booked online — super fast and smooth experience
+                                      </p>
+                                      <div>
+                                          <h3 class="text-[#444444] font-bold text-xl">Sabiha Saba</h3>
+                                          <p class="text-[#5F5F63] text-sm md:text-base">Student</p>
+                                      </div>
+                                  </div>
+                              </div>
+                          </div>
+                      </div>
+
+                      <div class="item">
+                          <div class="bg-white rounded-lg overflow-hidden">
+                              <div class="flex flex-col md:flex-row gap-6">
+                                  <div class="md:w-1/3">
+                                      <img src="img/Client1.png" alt="Md. Moniruzzaman" class="w-[120px] md:w-[180px] object-cover">
+                                  </div>
+                                  <div class="md:w-2/3 flex flex-col justify-center">
+                                      <p class="text-[#000000CC] text-base mb-6 leading-relaxed">
+                                          DoctoLink made it so easy to find a specialist near my area. I booked my appointment in just a few minutes and the doctor was amazing. Highly recommended!
+                                      </p>
+                                      <div>
+                                          <h3 class="text-[#444444] font-bold text-xl">Md. Moniruzzaman</h3>
+                                          <p class="text-[#5F5F63] text-sm md:text-base">Model</p>
+                                      </div>
+                                  </div>
+                              </div>
+                          </div>
+                      </div>
+
+                      <div class="item">
+                          <div class="bg-white rounded-lg overflow-hidden">
+                              <div class="flex flex-col md:flex-row gap-6 md:gap-8">
+                                  <div class="md:w-1/3">
+                                      <img src="./img/Client2.png" alt="Sabiha Saba" class="w-[120px] md:w-[180px] object-cover">
+                                  </div>
+                                  <div class="md:w-2/3 flex flex-col justify-center">
+                                      <p class="text-[#000000CC] text-base mb-6 leading-relaxed">
+                                          I didn't have to call or wait in line anymore. Through DoctoLink, I quickly found a top gynecologist nearby and booked online — super fast and smooth experience
+                                      </p>
+                                      <div>
+                                          <h3 class="text-[#444444] font-bold text-xl">Sabiha Saba</h3>
+                                          <p class="text-[#5F5F63] text-sm md:text-base">Student</p>
+                                      </div>
+                                  </div>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-[#144158] relative">
+    <img class="absolute right-0 w-[120px] md:w-[200px] lg:w-[350px]" src="./img/VectorTopright.png" alt="">
+    <div class="container">
+      <div class="py-7 md:py-12 lg:py-16">
+        <div class="text-center">
+          <p class="text-[#FFD400] text-xl md:text-2xl font-medium mb-2">Get Connected</p>
+          <h1 class="text-3xl md:text-[40px] text-white font-semibold py-2 md:py-3 md:pb-5">Join DoctoLink Bangladesh Today</h1>
+        </div>
+
+        <div class="pt-5 md:pt-10 lg:pt-16 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-7 items-center">
+          <div class="relative w-full max-w-lg">
+            <!-- Cyan background layer -->
+            <div class="absolute inset-0 bg-[#26C6DA] rounded-3xl transform translate-x-4 translate-y-4 shadow-2xl"></div>
+              
+            <!-- Image container layer -->
+            <div class="relative bg-white rounded-3xl overflow-hidden shadow-2xl">
+              <img src="./img/joinDoctorliknImg.png" alt="DoctoLink healthcare team -doctors and medical professionals" class="w-full h-auto object-cover"/>
+              </div>
+          </div>
+
+          <div class="space-y-3 lg:space-y-10">
+            <h1 class="text-2xl md:text-3xl text-white font-semibold">Experience Better Healthcare</h1>
+            <p class="text-base md:text-xl text-white opacity-80">Whether you're seeking a specialist for a specific condition or need a <br> trusted primary care physician, MedConnect Bangladesh makes finding <br>quality healthcare simple and transparent. <br>Start your journey to better health by exploring our comprehensive<br>directory of verified medical professionals across Bangladesh. Your<br>health deserves the best care, and we're here to help you find it.</p>
+
+            <div class="flex justify-between lg:justify-around items-center pt-5">
+              <a href="#" class="px-6 md:px-10 py-3 md:py-4 text-sm md:text-xl font-medium bg-white text-[#4E4E4E] rounded-full">
+                Explore Doctor
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-4 md:size-5 ml-2 inline">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                </svg>
+              </a>
+
+              <a href="#" class="px-6 md:px-10 py-3 md:py-4 text-sm md:text-xl font-medium border border-[#FFFFFF66] text-white rounded-full">
+                Learn More
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-4 md:size-5 ml-2 inline">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-white">
+        <!-- Main Footer Content -->
+        <div class="bg-white py-10 md:py-16">
+            <div class="container">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-6">
+                    <!-- Logo and Description -->
+                    <div class="lg:col-span-1">
+                         <div>
+                            <a href="#"><img class="w-[85px] md:w-[108px]" src="./img/logo.png" alt=""></a>
+                          </div>
+                        <p class="text-[#808080] text-sm md:text-base leading-relaxed mt-3 md:mt-5">
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.
+                        </p>
+                    </div>
+
+                    <!-- Service Links -->
+                    <div>
+                        <h3 class="font-medium text-[#4E4E4E] text-sm md:text-base mb-4">Service</h3>
+                        <ul class="space-y-3">
+                            <li><a href="#" class="text-[#4E4E4E] hover:text-gray-900 text-sm md:text-base opacity-80">Find Doctors</a></li>
+                            <li><a href="#" class="text-[#4E4E4E] hover:text-gray-900 text-sm md:text-base opacity-80">Consultation</a></li>
+                            <li><a href="#" class="text-[#4E4E4E] hover:text-gray-900 text-sm md:text-base opacity-80">Book an Appointment</a></li>
+                            <li><a href="#" class="text-[#4E4E4E] hover:text-gray-900 text-sm md:text-base opacity-80">Medicine Store</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Resource Links -->
+                    <div>
+                        <h3 class="font-medium text-[#4E4E4E] text-sm md:text-base mb-4">Resource</h3>
+                        <ul class="space-y-3">
+                            <li><a href="#" class="text-[#4E4E4E] hover:text-gray-900 text-sm md:text-base opacity-80">Our Doctors</a></li>
+                            <li><a href="#" class="text-[#4E4E4E] hover:text-gray-900 text-sm md:text-base opacity-80">Store</a></li>
+                            <li><a href="#" class="text-[#4E4E4E] hover:text-gray-900 text-sm md:text-base opacity-80">Blog</a></li>
+                            <li><a href="#" class="text-[#4E4E4E] hover:text-gray-900 text-sm md:text-base opacity-80">FAQ</a></li>
+                            <li><a href="#" class="text-[#4E4E4E] hover:text-gray-900 text-sm md:text-base opacity-80">About Us</a></li>
+                            <li><a href="#" class="text-[#4E4E4E] hover:text-gray-900 text-sm md:text-base opacity-80">Contact Us</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Social Media Links -->
+                    <div>
+                        <h3 class="font-medium text-[#4E4E4E] text-sm md:text-base mb-4">Our Social Media</h3>
+                        <ul class="space-y-3">
+                            <li><a href="#" class="text-[#4E4E4E] hover:text-gray-900 text-sm md:text-base opacity-80">Medium</a></li>
+                            <li><a href="#" class="text-[#4E4E4E] hover:text-gray-900 text-sm md:text-base opacity-80">Instagram</a></li>
+                            <li><a href="#" class="text-[#4E4E4E] hover:text-gray-900 text-sm md:text-base opacity-80">Facebook</a></li>
+                            <li><a href="#" class="text-[#4E4E4E] hover:text-gray-900 text-sm md:text-base opacity-80">Twitter</a></li>
+                            <li><a href="#" class="text-[#4E4E4E] hover:text-gray-900 text-sm md:text-base opacity-80">Youtube</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Newsletter Signup -->
+                    <div>
+                        <h3 class="font-medium text-[#4E4E4E] text-sm md:text-base mb-4">Join a Newsletter</h3>
+                        <p class="text-[#4E4E4E] text-sm md:text-base mb-4">Your Email</p>
+                        <form class="space-y-3">
+                            <input 
+                                type="email" 
+                                placeholder="Enter Your Email" 
+                                class="w-full px-4 py-3 border border-gray-300 text-[#CCCCCC] rounded-full text-sm md:text-base focus:outline-none"
+                                required
+                            >
+                            <button 
+                                type="submit" 
+                                class="w-full bg-[#3F54F3] hover:bg-blue-700 text-white font-semibold py-3 rounded-full transition-colors text-sm md:text-base cursor-pointer"
+                            >
+                                Subscribe
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Footer Section -->
+        <div class="bg-[#07031D] text-white py-5 md:py-7">
+            <div class="container">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-center">
+                    <!-- Contact Information -->
+                    <div class="flex items-center gap-3">  
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C15.87 2 19 5.13 19 9C19 14.25 12 22 12 22C12 22 5 14.25 5 9C5 5.13 8.13 2 12 2ZM7 9C7 11.85 9.92 16.21 12 18.88C14.12 16.19 17 11.88 17 9C17 6.24 14.76 4 12 4C9.24 4 7 6.24 7 9ZM12 11.5C10.6193 11.5 9.5 10.3807 9.5 9C9.5 7.61929 10.6193 6.5 12 6.5C13.3807 6.5 14.5 7.61929 14.5 9C14.5 10.3807 13.3807 11.5 12 11.5Z" fill="white"/>
+                      </svg>
+                        <span class="text-base text-white">33, Banani, Dhaka, Bangladesh</span>
+                    </div>
+
+                    <div class="flex items-center gap-3">                      
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M22 6C22 4.9 21.1 4 20 4H4C2.9 4 2 4.9 2 6V18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6ZM20 6L12 11L4 6H20ZM20 18H4V8L12 13L20 8V18Z" fill="white"/>
+                      </svg>
+                        <span class="text-base text-white">hello@doctolink.com</span>
+                    </div>
+
+                    <div class="flex items-center gap-3">   
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M6.54 5C6.6 5.89 6.75 6.76 6.99 7.59L5.79 8.79C5.38 7.59 5.12 6.32 5.03 5H6.54ZM16.4 17.02C17.25 17.26 18.12 17.41 19 17.47V18.96C17.68 18.87 16.41 18.61 15.2 18.21L16.4 17.02ZM7.5 3H4C3.45 3 3 3.45 3 4C3 13.39 10.61 21 20 21C20.55 21 21 20.55 21 20V16.51C21 15.96 20.55 15.51 20 15.51C18.76 15.51 17.55 15.31 16.43 14.94C16.33 14.9 16.22 14.89 16.12 14.89C15.86 14.89 15.61 14.99 15.41 15.18L13.21 17.38C10.38 15.93 8.06 13.62 6.62 10.79L8.82 8.59C9.1 8.31 9.18 7.92 9.07 7.57C8.7 6.45 8.5 5.25 8.5 4C8.5 3.45 8.05 3 7.5 3Z" fill="white"/>
+                      </svg>
+                        <span class="text-base text-white">+271 386-647-3637</span>
+                    </div>
+
+                    <!-- Social Media Icons -->
+                    <div class="flex justify-start md:justify-end gap-4">
+                        <a href="#" class="w-10 h-10 bg-[#FFFFFF1A] rounded-full flex items-center justify-center hover:bg-gray-600 transition-colors">    
+                          <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19.0312 6.89062V10.1719C19.0313 10.2581 19.0143 10.3434 18.9813 10.423C18.9483 10.5026 18.9 10.575 18.839 10.6359C18.7781 10.6969 18.7058 10.7452 18.6261 10.7782C18.5465 10.8112 18.4612 10.8281 18.375 10.8281C17.0041 10.8311 15.653 10.5016 14.4375 9.86774L14.4375 12.7969C14.4373 13.9829 14.0989 15.1442 13.4619 16.1446C12.8248 17.1449 11.9157 17.9429 10.8411 18.4447C9.76655 18.9465 8.57113 19.1314 7.39515 18.9777C6.21918 18.824 5.11144 18.3381 4.20194 17.5769C3.29244 16.8158 2.61891 15.811 2.26041 14.6805C1.90191 13.55 1.8733 12.3407 2.17794 11.1945C2.48258 10.0483 3.10783 9.01283 3.98032 8.20952C4.8528 7.4062 5.93632 6.86842 7.10371 6.65927C7.19815 6.64245 7.29512 6.64654 7.38781 6.67125C7.48049 6.69595 7.56664 6.74068 7.64017 6.80227C7.7137 6.86387 7.77284 6.94083 7.81341 7.02775C7.85398 7.11467 7.87501 7.20943 7.875 7.30535L7.87496 10.7211C7.87497 10.8452 7.83977 10.9668 7.77346 11.0717C7.70715 11.1766 7.61244 11.2606 7.50033 11.3138C7.23495 11.4396 7.00817 11.6342 6.84367 11.8775C6.67916 12.1207 6.58296 12.4037 6.56509 12.6968C6.54723 12.9899 6.60835 13.2825 6.74209 13.5439C6.87583 13.8054 7.07729 14.0261 7.32543 14.1832C7.57358 14.3402 7.85932 14.4278 8.15285 14.4367C8.44638 14.4457 8.73693 14.3757 8.99419 14.2341C9.25145 14.0925 9.46599 13.8844 9.61543 13.6316C9.76486 13.3788 9.84371 13.0905 9.84375 12.7969V2.29688C9.84375 2.21069 9.86072 2.12536 9.8937 2.04574C9.92668 1.96612 9.97502 1.89377 10.036 1.83283C10.0969 1.77189 10.1692 1.72355 10.2489 1.69057C10.3285 1.6576 10.4138 1.64062 10.5 1.64063H13.7812C13.8674 1.64062 13.9528 1.6576 14.0324 1.69057C14.112 1.72355 14.1844 1.77189 14.2453 1.83283C14.3062 1.89377 14.3546 1.96612 14.3876 2.04574C14.4205 2.12536 14.4375 2.21069 14.4375 2.29688C14.4387 3.3408 14.8539 4.34164 15.5921 5.0798C16.3302 5.81797 17.3311 6.23319 18.375 6.23438C18.4612 6.23437 18.5465 6.25135 18.6261 6.28432C18.7058 6.3173 18.7781 6.36564 18.839 6.42658C18.9 6.48752 18.9483 6.55987 18.9813 6.63949C19.0143 6.71911 19.0313 6.80444 19.0312 6.89062Z" fill="#D6D6D6"/>
+                          </svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-[#FFFFFF1A] rounded-full flex items-center justify-center hover:bg-gray-600 transition-colors">  
+                          <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M10.5 13.125C11.9497 13.125 13.125 11.9497 13.125 10.5C13.125 9.05025 11.9497 7.875 10.5 7.875C9.05025 7.875 7.875 9.05025 7.875 10.5C7.875 11.9497 9.05025 13.125 10.5 13.125Z" fill="#D6D6D6"/>
+                            <path d="M14.1094 2.29688H6.89062C5.67271 2.29825 4.50507 2.78268 3.64388 3.64388C2.78268 4.50507 2.29825 5.67271 2.29688 6.89062V14.1094C2.29825 15.3273 2.78268 16.4949 3.64388 17.3561C4.50507 18.2173 5.67271 18.7017 6.89062 18.7031H14.1094C15.3273 18.7017 16.4949 18.2173 17.3561 17.3561C18.2173 16.4949 18.7017 15.3273 18.7031 14.1094V6.89062C18.7017 5.67271 18.2173 4.50507 17.3561 3.64388C16.4949 2.78268 15.3273 2.29825 14.1094 2.29688ZM10.5 14.4375C9.72124 14.4375 8.95996 14.2066 8.31244 13.7739C7.66492 13.3413 7.16024 12.7263 6.86222 12.0068C6.5642 11.2873 6.48623 10.4956 6.63816 9.73183C6.79009 8.96803 7.1651 8.26644 7.71577 7.71577C8.26644 7.1651 8.96803 6.79009 9.73183 6.63816C10.4956 6.48623 11.2873 6.5642 12.0068 6.86222C12.7263 7.16024 13.3413 7.66492 13.7739 8.31244C14.2066 8.95996 14.4375 9.72124 14.4375 10.5C14.4363 11.5439 14.0211 12.5448 13.2829 13.2829C12.5448 14.0211 11.5439 14.4363 10.5 14.4375ZM14.7656 7.21875C14.5709 7.21875 14.3806 7.16102 14.2187 7.05285C14.0569 6.94469 13.9307 6.79095 13.8562 6.61108C13.7817 6.43121 13.7622 6.23328 13.8002 6.04233C13.8381 5.85138 13.9319 5.67598 14.0696 5.53832C14.2072 5.40065 14.3826 5.3069 14.5736 5.26891C14.7645 5.23093 14.9625 5.25043 15.1423 5.32493C15.3222 5.39944 15.4759 5.52561 15.5841 5.68749C15.6923 5.84937 15.75 6.03968 15.75 6.23438C15.75 6.49545 15.6463 6.74583 15.4617 6.93043C15.2771 7.11504 15.0267 7.21875 14.7656 7.21875Z" fill="#D6D6D6"/>
+                          </svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-[#FFFFFF1A] rounded-full flex items-center justify-center hover:bg-gray-600 transition-colors"> 
+                          <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20.1512 6.37007L17.6768 8.84451C17.1828 14.5769 12.3485 19.031 6.56216 19.031C5.37071 19.031 4.38881 18.8421 3.64368 18.4696C3.04235 18.1689 2.79601 17.8462 2.73489 17.7544C2.68006 17.6722 2.64451 17.5786 2.63091 17.4807C2.61731 17.3828 2.62601 17.283 2.65635 17.189C2.6867 17.0949 2.7379 17.0089 2.80615 16.9374C2.8744 16.8658 2.95792 16.8107 3.05048 16.7759C3.07159 16.768 5.00677 16.0247 6.25751 14.6096C5.47955 14.0556 4.79484 13.3812 4.22916 12.6117C3.10467 11.0857 1.91538 8.43543 2.63524 4.47614C2.65666 4.35831 2.70992 4.24859 2.78925 4.15887C2.86857 4.06914 2.97094 4.00283 3.08525 3.96713C3.19957 3.93142 3.32148 3.92768 3.43777 3.9563C3.55406 3.98492 3.6603 4.04482 3.74498 4.12951C3.7739 4.15835 6.50468 6.85056 9.84297 7.72018L9.84341 7.21822C9.85048 6.16751 10.2745 5.1626 11.0222 4.42437C11.7699 3.68613 12.7801 3.275 13.8308 3.28132C14.5134 3.29077 15.1819 3.47711 15.7709 3.82212C16.3599 4.16713 16.8494 4.65902 17.1915 5.24975L19.6872 5.24979C19.817 5.24979 19.9438 5.28828 20.0518 5.36039C20.1597 5.43249 20.2438 5.53498 20.2935 5.65489C20.3431 5.77481 20.3561 5.90675 20.3308 6.03405C20.3055 6.16135 20.243 6.27829 20.1512 6.37007Z" fill="#D6D6D6"/>
+                          </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+  <!-- Swiper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+  <script>
+    new Swiper('.swiper', {
+      effect: 'fade',
+      fadeEffect: { crossFade: true },
+      loop: true,
+      autoplay: { delay: 2800 },
+      pagination: { el: '.swiper-pagination', clickable: true },
+      navigation: {
+        nextEl: '.next',
+        prevEl: '.prev'
+      }
+    });
+  </script>
+
+  <script>
+    const btn = document.getElementById('mobileMenuBtn');
+    const menu = document.getElementById('mobileMenu');
+    const closeBtn = document.getElementById('closeMenu');
+    const overlay = document.getElementById('overlay');
+
+    btn.addEventListener('click', () => {
+      menu.classList.remove('-translate-x-full');
+      overlay.classList.remove('hidden');
+    });
+
+    closeBtn.addEventListener('click', () => {
+      menu.classList.add('-translate-x-full');
+      overlay.classList.add('hidden');
+    });
+
+    overlay.addEventListener('click', () => {
+      menu.classList.add('-translate-x-full');
+      overlay.classList.add('hidden');
+    });
+  </script>
+
+  <script>
+        // Initialize second question as open
+        document.addEventListener('DOMContentLoaded', function() {
+            const content2 = document.getElementById('content-2');
+            const title2 = document.getElementById('title-2');
+            content2.classList.remove('hidden');
+            title2.style.color = '#2B4F30';
+        });
+
+        function toggleAccordion(index) {
+            const content = document.getElementById(`content-${index}`);
+            const icon = document.getElementById(`icon-${index}`);
+            const title = document.getElementById(`title-${index}`);
+            
+            // Toggle content visibility
+            content.classList.toggle('hidden');
+            
+            // Rotate icon and change title color
+            if (content.classList.contains('hidden')) {
+                icon.classList.remove('rotate-180');
+                // Change to plus icon
+                icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>';
+                // Change title to default gray color
+                title.style.color = '';
+                title.classList.add('text-[#4E4E4E]');
+            } else {
+                icon.classList.add('rotate-180');
+                // Change to minus icon
+                icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"></path>';
+                // Change title to green color
+                title.classList.remove('text-[#4E4E4E]');
+                title.style.color = '#2B4F30';
+            }
+        }
+    </script>
+
+    <script>
+        $(document).ready(function(){
+            const carousel = $('.testimonials-carousel');
+            carousel.owlCarousel({
+                loop: true,
+                margin: 30,
+                nav: false,
+                responsive: {
+                    0: {
+                        items: 1
+                    },
+                    768: {
+                        items: 1
+                    },
+                    1024: {
+                        items: 2
+                    }
+                },
+                autoplay: false,
+                dots: false
+            });
+
+            $('.prev-btn').click(function() {
+                carousel.trigger('prev.owl.carousel');
+            });
+
+            $('.next-btn').click(function() {
+                carousel.trigger('next.owl.carousel');
+            });
+        });
+    </script>
+</body>
+</html>
